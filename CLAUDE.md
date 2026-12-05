@@ -26,6 +26,6 @@ jumlah mata, menyusun charm, melihat pratinjau 3D, menyimpan gambar, lalu pesan 
 - Street Charm JANGAN ditampilkan di website sampai pemilik minta.
 
 ## Sumber data asli
-- Harga: Supabase `twoeich-os` → tabel `docs`, path `config/master` → `products` (field `price` = pricelist A; `pl` = pricelist B/C). Harga satuan untuk charm/gelang; paket BUNDLING disimpan terpisah di `CFG.bundles`. Gelang gold/rose TIDAK dijual (jangan tambahkan lagi tanpa data pemilik).
+- Harga: Supabase `twoeich-os` → tabel `docs`, path `config/master` → `products` (field `price` = pricelist A; `pl` = pricelist B/C). Harga satuan untuk charm/gelang; paket BUNDLING disimpan terpisah di `CFG.bundles`. Rantai gold/rose lama TIDAK dijual; yang dijual: Polos, Glowing, Pattern, dan Polos Berwarna Rp65.000 (8 warna, lihat `CFG.bracelets`).
 - Outlet: Google Sheets `Rekap_Omzet_Twoeicharm` & `Casecust_Rekap_Omzet_v2` → tab `Rekap Outlet` (outlet dengan omzet bulan berjalan/sebelumnya).
 - Foto: field `img` produk di Twoeich OS; foto per charm di Drive `COMPRO TWOEICH 2026.pdf`.
