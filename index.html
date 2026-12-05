@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Twoeich | Desain Gelang Charm Kamu Sendiri</title>
+    <meta
+      name="description"
+      content="Rangkai gelang Italian charm versi kamu di Twoeich: pilih charm, lihat 3D, simpan gambar, pesan via WhatsApp."
+    />
+    <meta name="theme-color" content="#fde8ee" />
+    <meta
+      property="og:title"
+      content="Twoeich | Desain Gelang Charm Kamu Sendiri"
+    />
+    <meta
+      property="og:description"
+      content="Pilih charm, lihat gelangmu dalam 3D, lalu pesan via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='10' width='52' height='44' rx='8' fill='%23c7cdd4'/><rect x='13' y='17' width='38' height='30' rx='4' fill='%23b4233b'/><text x='32' y='41' font-size='22' text-anchor='middle' fill='white' font-family='Georgia' font-weight='700'>2</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Structured data (Store). Telepon/alamat/URL ditambahkan setelah data asli dari pemilik ada. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Twoeich",
+        "telephone": "+62 851-1052-8145",
+        "sameAs": ["https://www.instagram.com/twoeicharm/", "https://www.instagram.com/casecustt/"],
+        "description": "Studio desain gelang Italian charm: pilih charm, lihat 3D, simpan gambar, pesan via WhatsApp.",
+        "slogan": "Rangkai cerita kamu, satu charm demi satu charm.",
+        "currenciesAccepted": "IDR",
+        "brand": [
+          { "@type": "Brand", "name": "Twoeicharm" },
+          { "@type": "Brand", "name": "Casecust" }
+        ],
+        "makesOffer": {
+          "@type": "Offer",
+          "priceCurrency": "IDR",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "Gelang Italian charm custom",
+            "description": "Gelang charm 14–26 mata, gelang polos, glowing, pattern, atau polos berwarna. Harga estimasi, dikonfirmasi admin via WhatsApp."
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <img class="loader-logo" src="img/logo-twoeich.webp" alt="" />
+      <div class="loader-row" id="loaderRow"></div>
+      <div class="loader-pct"><span id="loaderPct">0</span>%</div>
+    </div>
+
+    <header class="nav" id="nav">
+      <a href="#top" class="logo" aria-label="Twoeich beranda"><img class="logo-img" src="img/logo-twoeich.webp" alt="Twoeich" width="54" height="40" /></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#desain">Desain</a>
+        <a href="#inspirasi">Inspirasi</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#paket">Paket</a>
+        <a href="#brand">Brand</a>
+        <a href="#cara">Cara Pesan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#desain" class="btn btn-primary btn-sm">Mulai Desain</a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot"></span> Italian Charm Bracelet · Twoeicharm
+          </p>
+          <h1>Gelang kamu,<br /><em>cerita kamu.</em></h1>
+          <p class="lead" data-config="tagline">
+            Rangkai cerita kamu, satu charm demi satu charm.
+          </p>
+          <div class="hero-cta">
+            <a href="#desain" class="btn btn-primary">Desain Gelang Sekarang</a>
+            <a href="#inspirasi" class="btn btn-ghost">Lihat Inspirasi</a>
+          </div>
+          <ul class="hero-points">
+            <li><b>100+</b> pilihan charm</li>
+            <li><b>3D</b> pratinjau langsung</li>
+            <li><b>1 klik</b> pesan via WhatsApp</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="ring-stage hero-stage">
+            <div class="ring" id="heroRing"></div>
+          </div>
+          <div class="hero-badge b1">✦ Bisa ganti kapan saja</div>
+          <div class="hero-badge b2">♥ Kado paling personal</div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+
+      <!-- BUILDER -->
+      <section class="section builder-section" id="desain">
+        <div class="section-head">
+          <p class="eyebrow">Studio Desain</p>
+          <h2>Rangkai gelangmu di sini</h2>
+          <p class="muted">
+            Pilih jumlah mata, ketuk slot, lalu pilih charm. Geser untuk memutar
+            gelang.
+          </p>
+        </div>
+
+        <div class="builder">
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="seg" role="tablist" aria-label="Mode tampilan">
+                <button
+                  class="seg-btn active"
+                  data-view="ring"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  3D
+                </button>
+                <button
+                  class="seg-btn"
+                  data-view="line"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Lurus
+                </button>
+              </div>
+              <button class="chip" id="sizeBtn" aria-haspopup="dialog">
+                Ukuran: <b id="sizeLabel">18 mata</b>
+              </button>
+              <div class="seg" aria-label="Jenis gelang">
+                <button class="metal-btn active" data-metal="silver" title="Gelang Polos Rp32.000" aria-label="Gelang polos">Polos</button>
+                <button class="metal-btn" data-metal="glowing" title="Gelang Polos Glowing Rp35.000" aria-label="Gelang polos glowing">Glowing</button>
+                <button class="metal-btn" data-metal="pattern" title="Gelang Pattern Rp80.000" aria-label="Gelang pattern">Pattern</button>
+                <button class="metal-btn" data-metal="color" title="Gelang Polos Berwarna Rp65.000" aria-label="Gelang polos berwarna">Warna</button>
+              </div>
+              <div class="swatches" id="swatches" hidden><span class="lbl">Warna Rp65.000:</span><button class="swatch" data-metal="gold" title="Gold Rp65.000" aria-label="Gelang Gold"></button><button class="swatch" data-metal="babyblue" title="Baby Blue Rp65.000" aria-label="Gelang Baby Blue"></button><button class="swatch" data-metal="babypink" title="Baby Pink Rp65.000" aria-label="Gelang Baby Pink"></button><button class="swatch" data-metal="lilac" title="Lilac Rp65.000" aria-label="Gelang Lilac"></button><button class="swatch" data-metal="magenta" title="Pink Magenta Rp65.000" aria-label="Gelang Pink Magenta"></button><button class="swatch" data-metal="black" title="Black Rp65.000" aria-label="Gelang Black"></button><button class="swatch" data-metal="goldsilver" title="Gold List Silver Rp65.000" aria-label="Gelang Gold List Silver"></button><button class="swatch" data-metal="silvergold" title="Silver List Gold Rp65.000" aria-label="Gelang Silver List Gold"></button></div>
+            </div>
+
+            <div class="stage" id="stage">
+              <div class="ring-stage" id="ringStage">
+                <div class="ring" id="ring"></div>
+              </div>
+              <div class="line-stage" id="lineStage" hidden></div>
+              <p class="stage-hint" id="stageHint">
+                Geser untuk memutar · ketuk slot untuk memilih
+              </p>
+            </div>
+
+            <div class="slot-actions" id="slotActions">
+              <span class="slot-info" id="slotInfo">Slot 1 dipilih</span>
+              <button
+                class="icon-btn"
+                data-act="left"
+                title="Geser kiri"
+                aria-label="Geser charm ke kiri"
+              >
+                ‹
+              </button>
+              <button
+                class="icon-btn"
+                data-act="right"
+                title="Geser kanan"
+                aria-label="Geser charm ke kanan"
+              >
+                ›
+              </button>
+              <button
+                class="icon-btn"
+                data-act="dup"
+                title="Duplikat ke slot berikutnya"
+                aria-label="Duplikat charm"
+              >
+                ⧉
+              </button>
+              <button
+                class="icon-btn danger"
+                data-act="del"
+                title="Hapus"
+                aria-label="Hapus charm"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="stage-footer">
+              <button
+                class="btn btn-ghost btn-sm"
+                id="centerBtn"
+                title="Kumpulkan charm ke tengah gelang"
+              >
+                Rapikan ke tengah
+              </button>
+              <button class="btn btn-ghost btn-sm" id="randomBtn">
+                ✦ Acak inspirasi
+              </button>
+              <button class="btn btn-ghost btn-sm" id="clearBtn">
+                Kosongkan
+              </button>
+              <button class="btn btn-ghost btn-sm" id="shareBtn">
+                Salin link desain
+              </button>
+            </div>
+          </div>
+
+          <aside class="picker">
+            <div class="picker-head">
+              <h3>Pilih charm</h3>
+              <input
+                type="search"
+                id="search"
+                placeholder="Cari charm… (mis. kucing, A, bintang)"
+                aria-label="Cari charm"
+              />
+            </div>
+            <div
+              class="cats"
+              id="cats"
+              role="tablist"
+              aria-label="Kategori charm"
+            ></div>
+            <div class="grid" id="grid"></div>
+          </aside>
+
+          <div class="summary">
+            <div class="summary-row">
+              <div>
+                <p class="muted small">Total estimasi</p>
+                <p class="total" id="total">Rp0</p>
+                <p class="muted small" id="totalDetail">18 mata · 0 charm</p>
+                <p class="save-note small" id="saveNote" hidden></p>
+              </div>
+              <div class="summary-btns">
+                <button class="btn btn-ghost" id="saveBtn">
+                  Simpan gambar
+                </button>
+                <button class="btn btn-primary" id="orderBtn">
+                  Pesan via WhatsApp
+                </button>
+              </div>
+            </div>
+            <details class="summary-list">
+              <summary>Rincian charm</summary>
+              <ol id="summaryList"></ol>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSPIRASI -->
+      <section class="section" id="inspirasi">
+        <div class="section-head">
+          <p class="eyebrow">Lookbook</p>
+          <h2>Butuh ide? Mulai dari sini</h2>
+          <p class="muted">
+            Ketuk satu desain untuk dimuat ke studio, lalu ubah sesukamu.
+          </p>
+        </div>
+        <div class="looks" id="looks"></div>
+      </section>
+
+      <!-- BRANDS -->
+      <section class="section" id="koleksi">
+        <div class="section-head">
+          <p class="eyebrow">Koleksi Asli</p>
+          <h2>Foto produk Twoeicharm</h2>
+          <p class="muted">Charm reguler Rp15.000 · timbul Rp20.000 · premium Rp30.000 · hanging Rp35.000 · gelang polos Rp32.000 · glowing Rp35.000 · pattern Rp80.000 · polos berwarna Rp65.000.</p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <section class="section" id="paket">
+        <div class="section-head">
+          <p class="eyebrow">Paket Bundling</p>
+          <h2>Lebih hemat pakai paket</h2>
+          <p class="muted">Harga pricelist A. Studio desain otomatis memakai paket termurah yang cocok dengan susunan charm kamu. Admin konfirmasi via WhatsApp.</p>
+        </div>
+        <div class="packages" id="packages"></div>
+      </section>
+
+      <section class="section" id="brand">
+        <div class="section-head">
+          <p class="eyebrow">Keluarga Twoeich</p>
+          <h2>Dua brand, satu rasa</h2>
+        </div>
+        <div class="brands" id="brands"></div>
+      </section>
+
+      <!-- CARA PESAN -->
+      <section class="section" id="cara">
+        <div class="section-head">
+          <p class="eyebrow">Cara Pesan</p>
+          <h2>Tiga langkah, gelang sampai</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            <h3>Desain</h3>
+            <p>Pilih ukuran dan rangkai charm favoritmu di studio.</p>
+          </li>
+          <li>
+            <span>2</span>
+            <h3>Kirim</h3>
+            <p>Tekan “Pesan via WhatsApp”. Rincian desain terkirim otomatis.</p>
+          </li>
+          <li>
+            <span>3</span>
+            <h3>Pakai</h3>
+            <p>
+              Admin konfirmasi stok & ongkir, gelang dirakit dan dikirim /
+              diambil di outlet.
+            </p>
+          </li>
+        </ol>
+        <h3 class="outlets-title">Ada di <span id="outletCount"></span> outlet di Indonesia</h3>
+      <div class="outlets" id="outlets"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Yang sering ditanya</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Bagaimana cara tahu ukuran gelang saya?</summary>
+            <p>
+              Lingkarkan meteran / tali di pergelangan tangan, lalu tambahkan ±1
+              cm. Satu mata gelang ≈ 1 cm. Contoh: pergelangan 16 cm → pilih
+              17–18 mata. Di studio ada kalkulatornya.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah charm bisa dilepas dan diganti?</summary>
+            <p>
+              Bisa. Italian charm dirangkai per mata, jadi kamu bisa tambah,
+              kurangi, atau tukar posisi kapan saja.
+            </p>
+          </details>
+          <details>
+            <summary>Bahannya apa? Apakah tahan air?</summary>
+            <p>
+              Mata gelang berbahan stainless steel. Hindari bahan kimia keras &
+              simpan kering supaya enamel charm awet.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah harga di web sudah final?</summary>
+            <p>
+              Harga di studio memakai pricelist A resmi: gelang polos Rp32.000, glowing Rp35.000, pattern Rp80.000, polos berwarna Rp65.000 (gold, baby blue, baby pink, lilac, pink magenta, black, gold list silver, silver list gold); charm reguler Rp15.000, timbul Rp20.000, premium Rp30.000, hanging Rp35.000. Estimasi otomatis memakai paket bundling termurah. Stok & ongkir dikonfirmasi admin via WhatsApp.
+            </p>
+          </details>
+          <details>
+            <summary>Bisa ambil di outlet?</summary>
+            <p>Bisa. Sebutkan outlet pilihanmu saat chat admin.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <a href="#top" class="logo" aria-label="Twoeich beranda"><img class="logo-img" src="img/logo-twoeich.webp" alt="Twoeich" width="54" height="40" /></a>
+        <p class="muted small">Twoeicharm · Casecust</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" id="igLink" target="_blank" rel="noopener">@twoeicharm</a>
+        <a href="#" id="igCcLink" target="_blank" rel="noopener">@casecustt</a>
+        <a href="#" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="muted small">
+        © <span id="year"></span> Twoeich. Semua hak dilindungi.
+      </p>
+    </footer>
+
+    <a
+      class="fab"
+      id="fab"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
+        />
+      </svg>
+    </a>
+
+    <!-- Size dialog -->
+    <dialog class="dialog" id="sizeDialog" aria-labelledby="sizeTitle">
+      <form method="dialog">
+        <h3 id="sizeTitle">Pilih ukuran gelang</h3>
+        <p class="muted small">
+          Ukur lingkar pergelangan tangan, tambah ±1 cm. 1 mata ≈ 1 cm.
+        </p>
+        <label class="calc"
+          >Lingkar pergelangan (cm)
+          <input
+            type="number"
+            id="wristInput"
+            min="12"
+            max="26"
+            step="0.5"
+            placeholder="mis. 16"
+            inputmode="decimal"
+          />
+          <span id="wristSuggest" class="muted small"></span>
+        </label>
+        <div class="size-grid" id="sizeGrid"></div>
+        <button class="link-btn" value="cancel">Nanti saja</button>
+      </form>
+    </dialog>
+
+    <div class="mobilebar" id="mobilebar" aria-hidden="true">
+      <div>
+        <span class="muted small">Estimasi</span><b id="mbTotal">Rp0</b>
+      </div>
+      <button class="btn btn-primary btn-sm" id="mbOrder" tabindex="-1">
+        Pesan via WA
+      </button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/charms.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

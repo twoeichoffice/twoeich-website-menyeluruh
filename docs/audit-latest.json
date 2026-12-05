@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05 06:07",
+  "url": "http://localhost:42089/",
+  "metrics": {
+    "charms": 138,
+    "categories": 14,
+    "charmsWithPhoto": 0,
+    "codeKB": 102,
+    "desktopLoadMs": 534,
+    "desktopCharmCards": 138,
+    "mobileLoadMs": 333,
+    "mobileCharmCards": 138
+  },
+  "findings": [
+    {
+      "level": "saran",
+      "area": "Konten",
+      "msg": "Belum ada foto produk asli. Charm masih ikon. Tambah field img per charm untuk konversi lebih tinggi."
+    },
+    {
+      "level": "saran",
+      "area": "SEO",
+      "msg": "Belum ada og:image: preview link di WA/IG akan polos. Tambah gambar 1200x630."
+    },
+    {
+      "level": "saran",
+      "area": "Jaringan (desktop)",
+      "msg": "10 foto dari storage Twoeich OS gagal dimuat dari lingkungan audit ini (bisa karena proxy). Cek manual di browser; kalau benar rusak, perbarui URL di js/config.js > gallery."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "twoeich-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website Twoeich: studio desain gelang Italian charm",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "audit": "node scripts/audit.mjs"
+  }
+}
