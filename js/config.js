@@ -38,6 +38,8 @@ window.TWOEICH_CONFIG = {
     { "code": "PBC002", "name": "Bundling Couple 2", "g": 2, "r": 6, "h": 0, "price": 120000, "couple": true },
     { "code": "PBC003", "name": "Bundling Couple 3", "g": 2, "r": 8, "h": 2, "price": 180000, "couple": true }
   ],
+  // Model custom case Casecust (Twoeich OS, kategori "Case iPhone")
+  "caseModels": ["iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17 Air", "iPhone 17", "iPhone 16E/17E", "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 14/15 Plus", "iPhone 15", "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 13/14", "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 12/13 Mini", "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11"],
   "minLinks": 14,
   "maxLinks": 26,
   "defaultLinks": 18,

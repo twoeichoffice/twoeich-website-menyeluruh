@@ -99,12 +99,12 @@
     face.className = "face";
     if (c && c.id !== PLAIN) {
       if (c.tier === "hanging") {
+        // charm gantung: ikon di dalam mata + cincin kecil penanda "hanging"
         el.classList.add("hang");
-        const d = document.createElement("span");
-        d.className = "dangle";
-        d.textContent = c.icon;
-        d.style.color = c.fg;
-        el.appendChild(d);
+        face.classList.add("hang-face");
+        face.style.background = c.bg || "#fdf7f9";
+        face.style.color = c.fg;
+        face.textContent = c.icon;
         el.title = c.name;
         el.appendChild(face);
         return el;
@@ -737,6 +737,126 @@
       box.appendChild(el);
     });
   }
+
+  /* ---------------- CASECUST: studio mini custom case ---------------- */
+  const STICKERS = [
+    ["🍒", "Ceri"], ["⭐", "Bintang"], ["🎀", "Pita"], ["🌸", "Bunga"], ["🍓", "Stroberi"],
+    ["🧸", "Beruang"], ["🦋", "Kupu-kupu"], ["💖", "Hati"], ["🌻", "Bunga Matahari"],
+    ["🐱", "Kucing"], ["🐸", "Katak"], ["🥐", "Croissant"], ["🎸", "Gitar"], ["📼", "Kaset"],
+    ["🪩", "Disco"], ["🔘", "Kancing"], ["🫧", "Gelembung"], ["✨", "Glitter"], ["🍀", "Semanggi"],
+    ["🌈", "Pelangi"], ["💌", "Surat"], ["☕", "Kopi"], ["🧿", "Mata Biru"], ["🦄", "Unicorn"],
+  ];
+  const CASE_BG = [
+    ["clear", "Bening"], ["pink", "Pink Glitter"], ["check", "Kotak-kotak"],
+    ["blue", "Baby Blue"], ["mint", "Mint"], ["black", "Hitam"],
+  ];
+  const caseState = { model: "", bg: "clear", items: [] };
+  function initCase() {
+    const ph = $("#casePhone");
+    if (!ph) return;
+    const sel = $("#caseModel");
+    (CFG.caseModels || []).forEach((m) => sel.add(new Option(m, m)));
+    caseState.model = sel.value;
+    sel.onchange = () => (caseState.model = sel.value);
+    const bgBox = $("#caseBgs");
+    CASE_BG.forEach(([k, n], i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-bg" + (i === 0 ? " active" : "");
+      b.dataset.bg = k;
+      b.title = n;
+      b.setAttribute("aria-label", "Warna resin " + n);
+      b.onclick = () => {
+        caseState.bg = k;
+        ph.dataset.bg = k;
+        $$(".case-bg").forEach((x) => x.classList.toggle("active", x === b));
+      };
+      bgBox.appendChild(b);
+    });
+    const stBox = $("#caseStickers");
+    STICKERS.forEach(([e, n]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-st";
+      b.textContent = e;
+      b.title = n;
+      b.setAttribute("aria-label", "Tempel " + n);
+      b.onclick = () => addSticker(e, n);
+      stBox.appendChild(b);
+    });
+    $("#caseClear").onclick = () => {
+      caseState.items = [];
+      $$(".case-item", ph).forEach((x) => x.remove());
+    };
+    $("#caseRandom").onclick = () => {
+      $("#caseClear").onclick();
+      for (let k = 0; k < 7; k++) {
+        const [e, n] = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+        addSticker(e, n);
+      }
+      const bgs = $$(".case-bg");
+      bgs[Math.floor(Math.random() * bgs.length)].click();
+    };
+    $("#caseOrder").onclick = () => {
+      const names = {};
+      caseState.items.forEach((it) => (names[it.n] = (names[it.n] || 0) + 1));
+      const list = Object.entries(names).map(([n, k]) => `  • ${n}${k > 1 ? " ×" + k : ""}`);
+      const bgName = CASE_BG.find((x) => x[0] === caseState.bg)[1];
+      const text = [
+        "Halo Casecust! Saya mau custom case 😊",
+        "",
+        `• HP: ${caseState.model}`,
+        `• Warna resin: ${bgName}`,
+        "• Dekorasi:",
+        ...(list.length ? list : ["  (belum pilih, minta rekomendasi admin)"]),
+        "",
+        "Mohon info harga & estimasi jadinya ya, terima kasih!",
+      ].join("\n");
+      window.open(waUrl(text), "_blank", "noopener");
+    };
+    // geser stiker di dalam case
+    let drag = null;
+    ph.addEventListener("pointerdown", (e) => {
+      const it = e.target.closest(".case-item");
+      if (!it) return;
+      e.preventDefault();
+      const r = ph.getBoundingClientRect();
+      drag = { it, r };
+      it.setPointerCapture(e.pointerId);
+    });
+    ph.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const { it, r } = drag;
+      const x = clamp(((e.clientX - r.left) / r.width) * 100, 6, 94);
+      const y = clamp(((e.clientY - r.top) / r.height) * 100, 22, 95);
+      it.style.left = x + "%";
+      it.style.top = y + "%";
+    });
+    const end = () => (drag = null);
+    ph.addEventListener("pointerup", end);
+    ph.addEventListener("pointercancel", end);
+    ph.addEventListener("dblclick", (e) => {
+      const it = e.target.closest(".case-item");
+      if (!it) return;
+      caseState.items = caseState.items.filter((x) => x.el !== it);
+      it.remove();
+    });
+  }
+  function addSticker(e, n) {
+    const ph = $("#casePhone");
+    if (caseState.items.length >= 16) return toast("Maksimal 16 dekorasi ya");
+    const el = document.createElement("span");
+    el.className = "case-item";
+    el.textContent = e;
+    el.title = n + " (geser untuk pindah, ketuk 2x untuk hapus)";
+    el.style.left = 14 + Math.random() * 72 + "%";
+    el.style.top = 30 + Math.random() * 62 + "%";
+    el.style.setProperty("--rot", Math.round(Math.random() * 50 - 25) + "deg");
+    el.style.setProperty("--sz", (0.8 + Math.random() * 0.6).toFixed(2));
+    ph.appendChild(el);
+    caseState.items.push({ el, n });
+  }
+
   function renderBrands() {
     const decoIds = [
       ["love-red", "abc-T", "love-pink"],
@@ -865,6 +985,7 @@
     renderLooks();
     renderPackages();
     renderBrands();
+    initCase();
 
     spinner = makeSpinner(
       ringStage,

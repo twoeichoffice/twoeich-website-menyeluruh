@@ -15,6 +15,8 @@ Urut dari dampak terbesar. Agent `penjaga-website` mengerjakan dari atas.
 - [x] ~~Logo resmi Twoeich & Casecust~~ (2026-12-05; versi SVG + favicon logo masih bisa menyusul)
 - [ ] (Street Charm sengaja tidak ditampilkan dulu)
 
+- [ ] Harga Casecust (di Twoeich OS masih Rp0) + foto hasil case asli untuk galeri Casecust
+
 ## Siap dikerjakan agent
 - [ ] Gambar og:image 1200x630 supaya preview link di WA/IG menarik
 - [x] ~~Structured data JSON-LD (Store + produk)~~ (2026-12-05, Store + Offer; lengkapi telepon/alamat/URL setelah data asli ada)

@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-05 06:07",
-  "url": "http://localhost:42089/",
+  "date": "2026-12-05 06:28",
+  "url": "http://localhost:33359/",
   "metrics": {
     "charms": 138,
     "categories": 14,
     "charmsWithPhoto": 0,
-    "codeKB": 102,
-    "desktopLoadMs": 534,
+    "codeKB": 114,
+    "desktopLoadMs": 369,
     "desktopCharmCards": 138,
-    "mobileLoadMs": 333,
+    "mobileLoadMs": 320,
     "mobileCharmCards": 138
   },
   "findings": [
@@ -26,6 +26,11 @@
       "level": "saran",
       "area": "Jaringan (desktop)",
       "msg": "10 foto dari storage Twoeich OS gagal dimuat dari lingkungan audit ini (bisa karena proxy). Cek manual di browser; kalau benar rusak, perbarui URL di js/config.js > gallery."
+    },
+    {
+      "level": "saran",
+      "area": "Aksesibilitas (mobile)",
+      "msg": "1 tombol/tautan lebih kecil dari 32px: sulit diketuk di HP."
     }
   ]
 }

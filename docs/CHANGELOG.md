@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05: studio Casecust, perbaikan charm hanging
+- Charm hanging tidak lagi menggantung di bawah mata (dianggap tidak sesuai); ikon kini di dalam mata + cincin kecil penanda hanging.
+- Section baru "Casecust" (#casecust, menu nav): studio mini custom case. Pilih tipe iPhone (24 model dari Twoeich OS), warna resin, tempel 24 sticker (geser untuk pindah, ketuk 2x untuk hapus), tombol Acak, pesan via WhatsApp dengan rincian desain. Harga Casecust belum ada di Twoeich OS → dikonfirmasi admin.
+
 ## 2026-12-05: gelang polos berwarna, promo dihapus
 - Tombol "Warna" + 8 pilihan Gelang Polos Berwarna Rp65.000: Gold, Baby Blue, Baby Pink, Lilac, Pink Magenta, Black, Gold List Silver, Silver List Gold.
 - Promo Buy 2 Get 1 dihapus (sudah tidak berlaku).
