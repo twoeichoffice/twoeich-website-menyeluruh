@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05: foto asli produk
+- 16 foto asli dari Drive Twoeich (sesi foto Nov 2026), dikecilkan ke WebP ≤45 KB di `img/real/`. Galeri "Koleksi Asli" kini pakai foto lokal (tidak lagi hotlink Supabase), tampilan masonry + caption.
+- Hero: dua foto asli gaya polaroid di belakang gelang 3D.
+
 ## 2026-12-05: studio Casecust, perbaikan charm hanging
 - Charm hanging tidak lagi menggantung di bawah mata (dianggap tidak sesuai); ikon kini di dalam mata + cincin kecil penanda hanging.
 - Section baru "Casecust" (#casecust, menu nav): studio mini custom case. Pilih tipe iPhone (24 model dari Twoeich OS), warna resin, tempel 24 sticker (geser untuk pindah, ketuk 2x untuk hapus), tombol Acak, pesan via WhatsApp dengan rincian desain. Harga Casecust belum ada di Twoeich OS → dikonfirmasi admin.

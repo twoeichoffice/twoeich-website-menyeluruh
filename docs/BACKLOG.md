@@ -6,7 +6,7 @@ Urut dari dampak terbesar. Agent `penjaga-website` mengerjakan dari atas.
 - [x] ~~Nomor WhatsApp admin~~ (2026-12-05)
 - [x] ~~Instagram & outlet asli~~ (2026-12-05; perbarui tiap bulan dari Rekap Omzet)
 - [ ] Foto per charm dari COMPRO TWOEICH 2026.pdf (Drive) → `img/charms/`, isi field `img`
-- [ ] Salin foto galeri dari storage Twoeich OS ke `img/` (sekarang hotlink)
+- [x] ~~Foto galeri lokal~~ (2026-12-05, 16 foto asli dari Drive)
 - [x] ~~Tier charm timbul/premium/hanging + paket bundling~~ (2026-12-05)
 - [x] ~~Harga pricelist A~~ (2026-12-05)
 - [x] ~~Rantai gold/rose~~ dihapus (2026-12-05)

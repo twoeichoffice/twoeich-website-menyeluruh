@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-05 06:28",
-  "url": "http://localhost:33359/",
+  "date": "2026-12-05 07:30",
+  "url": "http://localhost:46881/",
   "metrics": {
     "charms": 138,
     "categories": 14,
     "charmsWithPhoto": 0,
-    "codeKB": 114,
+    "codeKB": 115,
     "desktopLoadMs": 369,
     "desktopCharmCards": 138,
-    "mobileLoadMs": 320,
+    "mobileLoadMs": 334,
     "mobileCharmCards": 138
   },
   "findings": [
@@ -21,11 +21,6 @@
       "level": "saran",
       "area": "SEO",
       "msg": "Belum ada og:image: preview link di WA/IG akan polos. Tambah gambar 1200x630."
-    },
-    {
-      "level": "saran",
-      "area": "Jaringan (desktop)",
-      "msg": "10 foto dari storage Twoeich OS gagal dimuat dari lingkungan audit ini (bisa karena proxy). Cek manual di browser; kalau benar rusak, perbarui URL di js/config.js > gallery."
     },
     {
       "level": "saran",

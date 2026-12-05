@@ -60,46 +60,70 @@ window.TWOEICH_CONFIG = {
     }
   ],
   "gallery": [
-    {
-      "name": "Charm Hewan",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn3rcz3-q3hoku.jpg"
-    },
-    {
-      "name": "Charm Bunga",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn4ixzw-8wx6yf.jpg"
-    },
-    {
-      "name": "Charm Reguler",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn4lw4e-hmtldk.jpg"
-    },
-    {
-      "name": "Charm Kartun",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwosi08o-df8vq6.jpg"
-    },
-    {
-      "name": "Charm Mobil F1",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn3n6ho-w8rz10.jpg"
-    },
-    {
-      "name": "Charm Logo Bendera",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwq64lyd-igi25p.jpg"
-    },
-    {
-      "name": "Gelang Polos",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn51n46-dhwi8s.jpg"
-    },
-    {
-      "name": "Gelang Polos Berwarna",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn51svf-2ta3hc.jpg"
-    },
-    {
-      "name": "Gelang Pattern",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwn50upl-81xr8e.jpg"
-    },
-    {
-      "name": "Gelang Polos Glowing",
-      "img": "https://bfhmgphvjapzomxtarbs.supabase.co/storage/v1/object/public/products/p/mwstxcoi-yfn4cb.jpg"
-    }
+      {
+          "name": "Gelang charm di tangan",
+          "img": "img/real/real-01.webp"
+      },
+      {
+          "name": "Pilih charm favoritmu",
+          "img": "img/real/real-02.webp"
+      },
+      {
+          "name": "Italian bracelet stainless",
+          "img": "img/real/real-03.webp"
+      },
+      {
+          "name": "Kembaran sama bestie",
+          "img": "img/real/real-04.webp"
+      },
+      {
+          "name": "Siap jadi kado",
+          "img": "img/real/real-05.webp"
+      },
+      {
+          "name": "Koleksi gelang Twoeicharm",
+          "img": "img/real/real-06.webp"
+      },
+      {
+          "name": "Ratusan charm pilihan",
+          "img": "img/real/real-07.webp"
+      },
+      {
+          "name": "Gelang couple",
+          "img": "img/real/real-08.webp"
+      },
+      {
+          "name": "Rangkai di tray Twoeich",
+          "img": "img/real/real-09.webp"
+      },
+      {
+          "name": "Detail mata gelang",
+          "img": "img/real/real-10.webp"
+      },
+      {
+          "name": "Satu gaya, dua cerita",
+          "img": "img/real/real-11.webp"
+      },
+      {
+          "name": "Charm hanging & reguler",
+          "img": "img/real/real-12.webp"
+      },
+      {
+          "name": "Packaging box pink",
+          "img": "img/real/real-13.webp"
+      },
+      {
+          "name": "Mix charm warna-warni",
+          "img": "img/real/real-14.webp"
+      },
+      {
+          "name": "Susun charm sesukamu",
+          "img": "img/real/real-15.webp"
+      },
+      {
+          "name": "Goodiebag Twoeich",
+          "img": "img/real/real-16.webp"
+      }
   ],
   "outlets": [
     {
