@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08: akun TikTok
+- Footer: TikTok @twoeicharmm, @casecust_by_twoeichh, Live TikTok @charmbytwoeich.
+- Banner "Live TikTok" di section Outlet: nonton live & checkout di live @charmbytwoeich.
+
 ## 2026-12-08: outlet baru dari Rekap Omzet
 - +6 outlet Twoeicharm (omzet Nov–Des): Lippo Plaza Kupang, Transmart Kupang, Mataram Mall, Ambon City Center, Jayapura Mall, Paragon Sorong. Wilayah baru: NTT, NTB, Maluku, Papua.
 - +1 Casecust: Summarecon Mall Bandung.
