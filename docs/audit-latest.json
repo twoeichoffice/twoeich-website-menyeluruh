@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-05 07:30",
-  "url": "http://localhost:46881/",
+  "date": "2026-12-08 04:20",
+  "url": "http://localhost:45043/",
   "metrics": {
     "charms": 138,
     "categories": 14,
     "charmsWithPhoto": 0,
-    "codeKB": 115,
-    "desktopLoadMs": 369,
+    "codeKB": 121,
+    "desktopLoadMs": 830,
     "desktopCharmCards": 138,
-    "mobileLoadMs": 334,
+    "mobileLoadMs": 345,
     "mobileCharmCards": 138
   },
   "findings": [

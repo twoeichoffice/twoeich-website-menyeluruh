@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08: section outlet
+- Section baru "Outlet" (#outlet, menu nav): judul "Twoeich sudah ada di 51 kota", angka 54 outlet · 51 kota · 11 wilayah · 6 outlet + Casecust (animasi saat terlihat).
+- Kartu per wilayah (urut outlet terbanyak) dengan chip kota + daftar nama mall yang bisa dibuka; kolom cari kota/mall.
+- Daftar outlet lama di Cara Pesan diganti tautan "Cek outlet terdekat".
+
 ## 2026-12-05: foto asli produk
 - 16 foto asli dari Drive Twoeich (sesi foto Nov 2026), dikecilkan ke WebP ≤45 KB di `img/real/`. Galeri "Koleksi Asli" kini pakai foto lokal (tidak lagi hotlink Supabase), tampilan masonry + caption.
 - Hero: dua foto asli gaya polaroid di belakang gelang 3D.

@@ -1360,3 +1360,32 @@ input:focus {
   .gallery figure { margin-bottom: 10px; }
   .hero-photo { width: 30%; border-width: 4px; }
 }
+
+/* ===================== OUTLET ===================== */
+.outlets-title a { color: var(--accent); font-weight: 700; }
+.outlet-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 auto 22px; max-width: 900px; }
+.outlet-stats div { background: var(--white); border-radius: 18px; padding: 18px 12px; text-align: center; box-shadow: var(--shadow); }
+.outlet-stats b { display: block; font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--accent); line-height: 1; }
+.outlet-stats span { font-size: .82rem; color: var(--ink-2); }
+.outlet-search { max-width: 560px; margin: 0 auto 22px; }
+.outlet-search input { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--blush); background: var(--white); font: inherit; }
+.region-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.region-card { background: var(--white); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.region-card[hidden] { display: none; }
+.region-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.region-card h3 { font-family: var(--font-serif); font-size: 1.15rem; margin: 0; }
+.region-n { font-size: .75rem; color: var(--ink-2); white-space: nowrap; }
+.city-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.city-chip { background: var(--cream); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-size: .82rem; font-weight: 600; }
+.city-chip i { font-style: normal; background: var(--accent); color: #fff; border-radius: 999px; padding: 0 6px; font-size: .7rem; margin-left: 2px; }
+.region-card details summary { cursor: pointer; font-size: .82rem; color: var(--accent); font-weight: 700; }
+.mall-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.mall-list li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: .85rem; border-top: 1px dashed var(--blush); padding-top: 6px; }
+.mall-list li[hidden] { display: none; }
+.mall-list span { color: var(--ink-2); font-size: .78rem; }
+.cc-tag { font-style: normal; font-size: .7rem; font-weight: 700; color: #e0005f; background: #ffe3ef; border-radius: 999px; padding: 1px 7px; }
+.outlet-empty { text-align: center; color: var(--ink-2); margin-top: 16px; }
+@media (max-width: 560px) {
+  .outlet-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .region-grid { grid-template-columns: 1fr; }
+}

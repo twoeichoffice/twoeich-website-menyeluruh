@@ -857,6 +857,68 @@
     caseState.items.push({ el, n });
   }
 
+
+  function renderOutlets(esc) {
+    const O = CFG.outlets || [];
+    const cities = new Set(O.map((o) => o.city));
+    const regions = {};
+    O.forEach((o) => (regions[o.region] = regions[o.region] || []).push(o));
+    const count = (el, n) => {
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 900);
+        el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const stats = [
+      ["#statOutlet", O.length],
+      ["#statCity", cities.size],
+      ["#statRegion", Object.keys(regions).length],
+      ["#statCc", O.filter((o) => o.brands.includes("casecust")).length],
+    ];
+    $("#cityCount").textContent = cities.size;
+    const box = $(".outlet-stats");
+    new IntersectionObserver((e, ob) => {
+      if (!e[0].isIntersecting) return;
+      stats.forEach(([s, n]) => count($(s), n));
+      ob.disconnect();
+    }).observe(box);
+    stats.forEach(([s, n]) => ($(s).textContent = n));
+    // urut wilayah dari outlet terbanyak
+    const order = Object.keys(regions).sort((x, y) => regions[y].length - regions[x].length);
+    const grid = $("#regionGrid");
+    order.forEach((r) => {
+      const list = regions[r];
+      const byCity = {};
+      list.forEach((o) => (byCity[o.city] = byCity[o.city] || []).push(o));
+      const chips = Object.keys(byCity).sort().map((c) =>
+        `<span class="city-chip" title="${esc(byCity[c].map((o) => o.name).join(", "))}">${esc(c)}${byCity[c].length > 1 ? ` <i>${byCity[c].length}</i>` : ""}</span>`).join("");
+      const malls = list.map((o) =>
+        `<li data-q="${esc((o.name + " " + o.city + " " + r).toLowerCase())}"><b>${esc(o.name)}</b><span>${esc(o.city)}</span>${o.brands.includes("casecust") ? '<em class="cc-tag">+ Casecust</em>' : ""}</li>`).join("");
+      grid.insertAdjacentHTML("beforeend",
+        `<article class="region-card" data-q="${esc((r + " " + list.map((o) => o.name + " " + o.city).join(" ")).toLowerCase())}">
+          <header><h3>${esc(r)}</h3><span class="region-n">${list.length} outlet · ${Object.keys(byCity).length} kota</span></header>
+          <div class="city-chips">${chips}</div>
+          <details><summary>Lihat nama mall</summary><ul class="mall-list">${malls}</ul></details>
+        </article>`);
+    });
+    $("#outletSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let any = false;
+      $$(".region-card", grid).forEach((card) => {
+        const hit = !q || card.dataset.q.includes(q);
+        card.hidden = !hit;
+        any = any || hit;
+        const det = $("details", card);
+        $$(".mall-list li", card).forEach((li) => (li.hidden = q && !li.dataset.q.includes(q)));
+        det.open = !!q && hit;
+      });
+      $("#outletEmpty").hidden = any;
+    });
+  }
+
   function renderBrands() {
     const decoIds = [
       ["love-red", "abc-T", "love-pink"],
@@ -869,15 +931,9 @@
       (decoIds[i] || []).forEach((id) => $(".deco", d).appendChild(linkEl(id)));
       $("#brands").appendChild(d);
     });
-    // outlet dikelompokkan per wilayah
-    const groups = {};
-    CFG.outlets.forEach((o) => (groups[o.region] = groups[o.region] || []).push(o));
+    // outlet: ringkasan + kartu per wilayah + pencarian kota
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    $("#outletCount").textContent = CFG.outlets.length;
-    Object.keys(groups).sort().forEach((r) => {
-      const items = groups[r].map((o) => `<li><b>${esc(o.name)}</b><span>${esc(o.city)}${o.brands.includes("casecust") ? ' · <em class="cc">+ Casecust</em>' : ""}${o.brands.includes("twoeicharm") ? "" : ' · <em class="cc">Casecust</em>'}</span></li>`).join("");
-      $("#outlets").insertAdjacentHTML("beforeend", `<details class="outlet-group"><summary>${esc(r)} <span class="muted small">${groups[r].length} outlet</span></summary><ul>${items}</ul></details>`);
-    });
+    renderOutlets(esc);
     // galeri foto produk asli
     (CFG.gallery || []).forEach((g) => $("#gallery").insertAdjacentHTML("beforeend", `<figure><img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy" /><figcaption>${esc(g.name)}</figcaption></figure>`));
   }

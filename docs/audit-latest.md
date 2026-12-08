@@ -1,6 +1,6 @@
-# Audit website Twoeich: 2026-12-05 07:30
+# Audit website Twoeich: 2026-12-08 04:20
 
-Target: http://localhost:46881/
+Target: http://localhost:45043/
 
 **Ringkasan:** 0 kritis · 0 penting · 3 saran
 
@@ -9,10 +9,10 @@ Target: http://localhost:46881/
 - charms: 138
 - categories: 14
 - charmsWithPhoto: 0
-- codeKB: 115
-- desktopLoadMs: 369
+- codeKB: 121
+- desktopLoadMs: 830
 - desktopCharmCards: 138
-- mobileLoadMs: 334
+- mobileLoadMs: 345
 - mobileCharmCards: 138
 
 ## Temuan
