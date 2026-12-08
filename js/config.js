@@ -562,6 +562,62 @@ window.TWOEICH_CONFIG = {
       "brands": [
         "casecust"
       ]
+    },
+    {
+      "name": "Lippo Plaza Kupang",
+      "region": "Nusa Tenggara Timur",
+      "city": "Kupang",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Transmart Kupang",
+      "region": "Nusa Tenggara Timur",
+      "city": "Kupang",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Mataram Mall",
+      "region": "Nusa Tenggara Barat",
+      "city": "Mataram",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Ambon City Center",
+      "region": "Maluku",
+      "city": "Ambon",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Jayapura Mall",
+      "region": "Papua",
+      "city": "Jayapura",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Paragon Sorong",
+      "region": "Papua",
+      "city": "Sorong",
+      "brands": [
+        "twoeicharm"
+      ]
+    },
+    {
+      "name": "Festival Citylink Bandung",
+      "region": "Jawa Barat",
+      "city": "Bandung",
+      "brands": [
+        "casecust"
+      ]
     }
   ]
 };
