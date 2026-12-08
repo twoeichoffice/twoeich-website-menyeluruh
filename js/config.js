@@ -612,7 +612,7 @@ window.TWOEICH_CONFIG = {
       ]
     },
     {
-      "name": "Festival Citylink Bandung",
+      "name": "Summarecon Mall Bandung",
       "region": "Jawa Barat",
       "city": "Bandung",
       "brands": [

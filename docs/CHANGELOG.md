@@ -2,7 +2,7 @@
 
 ## 2026-12-08: outlet baru dari Rekap Omzet
 - +6 outlet Twoeicharm (omzet Nov–Des): Lippo Plaza Kupang, Transmart Kupang, Mataram Mall, Ambon City Center, Jayapura Mall, Paragon Sorong. Wilayah baru: NTT, NTB, Maluku, Papua.
-- +1 Casecust: Festival Citylink Bandung.
+- +1 Casecust: Summarecon Mall Bandung.
 - Total kini 61 outlet · 56 kota · 15 wilayah.
 
 ## 2026-12-08: section outlet
