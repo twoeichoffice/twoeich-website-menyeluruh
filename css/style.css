@@ -1410,3 +1410,8 @@ input:focus {
 .usp-grid span{color:var(--accent);font-size:1.2rem}.usp-grid b{display:block;font-family:var(--font-serif);margin:6px 0 4px}
 .usp-grid p{margin:0;font-size:.85rem;color:var(--ink-2)}
 @media (max-width:760px){.usp-grid{grid-template-columns:repeat(2,1fr)}}
+
+.buyer-strip{display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.buyer-strip img{width:220px;height:290px;object-fit:cover;border-radius:18px;scroll-snap-align:start;box-shadow:var(--shadow)}
+.tt-wrap{margin-top:28px;text-align:center}.tt-title{font-family:var(--font-serif);margin-bottom:12px}
+@media (max-width:560px){.buyer-strip{grid-auto-columns:160px}.buyer-strip img{width:160px;height:215px}}

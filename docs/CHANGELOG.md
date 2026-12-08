@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08: foto pembeli + TikTok
+- Section "Pembeli" (#pembeli): 12 foto asli pembeli dari Drive testimoni (img/pembeli, WebP), strip geser.
+- Embed profil TikTok @charmbytwoeich (video terbaru tampil otomatis).
+
 ## 2026-12-08: kontak kerja sama mall + isi compro
 - Kotak "Pengelola mall?" di section Outlet: WhatsApp kerja sama ke Nindy Ana +62 838-7632-6264.
 - Section "Tentang" (#tentang): about Twoeich + 4 keunggulan, dari Compro 2026.
