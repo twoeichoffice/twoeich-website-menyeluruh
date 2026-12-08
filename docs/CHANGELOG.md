@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08: kontak kerja sama mall + isi compro
+- Kotak "Pengelola mall?" di section Outlet: WhatsApp kerja sama ke Nindy Ana +62 838-7632-6264.
+- Section "Tentang" (#tentang): about Twoeich + 4 keunggulan, dari Compro 2026.
+- Casecust: daftar aksesoris (Sticker, Charms 3D, Printilan, Resin finishing) dari compro.
+
 ## 2026-12-08: akun TikTok
 - Footer: TikTok @twoeicharmm, @casecust_by_twoeichh, Live TikTok @charmbytwoeich.
 - Banner "Live TikTok" di section Outlet: nonton live & checkout di live @charmbytwoeich.
