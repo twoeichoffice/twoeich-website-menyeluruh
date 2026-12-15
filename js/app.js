@@ -1233,3 +1233,18 @@
     document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+// Versi ringkas untuk perbandingan: buka index.html?ringkas
+(function () {
+  if (!/[?&]ringkas/.test(location.search)) return;
+  document.body.classList.add("ringkas");
+  const keep = ["#desain", "#koleksi", "#casecust", "#katalog", "#outlet", "#pembeli", "#faq"];
+  document.querySelectorAll("nav a[href^='#']").forEach((a) => { if (!keep.includes(a.getAttribute("href"))) a.style.display = "none"; });
+  const g = document.querySelector("#katGrid");
+  if (g) {
+    const b = document.createElement("button");
+    b.className = "btn kat-more-btn"; b.textContent = "Lihat semua 32 seri";
+    b.onclick = () => { g.classList.add("open"); b.remove(); };
+    g.after(b);
+  }
+})();
