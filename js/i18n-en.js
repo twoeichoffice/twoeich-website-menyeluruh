@@ -374,7 +374,7 @@ window.I18N_EN = {
     [/^Angka (\d)$/, "Number $1"],
     [/^Mulai (Rp[\d.]+)$/, "From $1"],
     [/^(\d+) mata$/, "$1 links"],
-    [/^(\d+) mata (.+) · (\d+) charm$/, (m, a, t, c) => `${a} links ${window.I18N_EN.exact[t] || t} · ${c} charm${c == 1 ? "" : "s"}`], [/Hemat (Rp[\d.]+) pakai (.+)$/, (m, r, p) => `Save ${r} with ${p.split(" + ").map((x) => window.I18N_EN.exact[x] || x).join(" + ")}`], [/^(.+) ditambahkan ✓$/, (m, n) => `${window.I18N_EN.exact[n] || n} added ✓`], [/^Desain “(.+)” dimuat$/, "Design “$1” loaded"], [/^Ukuran (\d+) mata dipilih$/, "Size $1 links selected"], [/^Inspirasi tema (.+)$/, "Theme idea: $1"], [/^(.+) \((Rp[\d.]+)\)$/, (m, n, r) => `${window.I18N_EN.exact[n] || n} (${r})`], [/^(.+) ×(\d+)$/, (m, n, q) => `${window.I18N_EN.exact[n] || n} ×${q}`],
+    [/^(\d+) mata (.+) · (\d+) charm$/, (m, a, t, c) => `${a} links ${window.I18N_EN.exact[t] || t} · ${c} charm${c == 1 ? "" : "s"}`], [/Hemat (Rp[\d.]+) pakai (.+)$/, (m, r, p) => `Save ${r} with ${p.split(" + ").map((x) => window.I18N_EN.exact[x] || x).join(" + ")}`], [/^(.+) ditambahkan ✓$/, (m, n) => `${window.I18N_EN.exact[n] || n} added ✓`], [/^Desain “(.+)” dimuat$/, "Design “$1” loaded"], [/^Ukuran (\d+) mata dipilih$/, "Size $1 links selected"], [/^Inspirasi tema (.+?)( ✦)?$/, (m, t, x) => `Random theme: ${window.I18N_EN.exact[t] || t}${x || ""}`], [/^(.+) \((Rp[\d.]+)\)$/, (m, n, r) => `${window.I18N_EN.exact[n] || n} (${r})`], [/^(.+) ×(\d+)$/, (m, n, q) => `${window.I18N_EN.exact[n] || n} ×${q}`],
     [
       /^Warna (\w+) Series$/,
       (m, c) =>
