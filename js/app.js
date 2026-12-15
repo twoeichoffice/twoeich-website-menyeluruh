@@ -482,6 +482,9 @@
       "",
       "Mohon info stok & ongkirnya ya, terima kasih!",
     );
+    const sh = document.querySelector("input[name=ship]:checked"), py = document.querySelector("input[name=pay]:checked");
+    if (sh) lines.push("", `Pengiriman: ${sh.value}`);
+    if (py) lines.push(`Pembayaran: ${py.value}`);
     return lines.join("\n");
   }
 

@@ -1469,3 +1469,9 @@ input:focus {
 .ring .slot .back{display:flex;align-items:center;justify-content:center}
 .ring .slot .back span{font:700 5.5px/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-align:center;color:rgba(40,35,30,.55);text-shadow:0 .5px 0 rgba(255,255,255,.6)}
 .lang-btn{border:1px solid #2b2420;background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;cursor:pointer;margin-left:8px}
+.ship-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ship-card{position:relative;background:#fff;border:2px solid #f3d3de;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.ship-card input{position:absolute;opacity:0}.ship-card:has(input:checked){border-color:#b4233b;box-shadow:0 6px 18px #b4233b22}
+.ship-card span{font-weight:700;color:#b4233b;font-size:.9rem}.ship-card small{color:#7a5566}
+.pay-title{margin:26px 0 0;font-family:var(--font-serif)}.ship-note{margin-top:14px;color:#7a5566;font-size:.9rem}
+@media(max-width:700px){.ship-grid{grid-template-columns:1fr}}
