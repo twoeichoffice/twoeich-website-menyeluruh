@@ -374,7 +374,7 @@ window.I18N_EN = {
     [/^Angka (\d)$/, "Number $1"],
     [/^Mulai (Rp[\d.]+)$/, "From $1"],
     [/^(\d+) mata$/, "$1 links"],
-    [/^(\d+) mata (.+) · (\d+) charm$/, "$1 links $2 · $3 charms"],
+    [/^(\d+) mata (.+) · (\d+) charm$/, (m, a, t, c) => `${a} links ${window.I18N_EN.exact[t] || t} · ${c} charm${c == 1 ? "" : "s"}`], [/Hemat (Rp[\d.]+) pakai (.+)$/, (m, r, p) => `Save ${r} with ${p.split(" + ").map((x) => window.I18N_EN.exact[x] || x).join(" + ")}`], [/^(.+) ditambahkan ✓$/, (m, n) => `${window.I18N_EN.exact[n] || n} added ✓`], [/^Desain “(.+)” dimuat$/, "Design “$1” loaded"], [/^Ukuran (\d+) mata dipilih$/, "Size $1 links selected"], [/^Inspirasi tema (.+)$/, "Theme idea: $1"], [/^(.+) \((Rp[\d.]+)\)$/, (m, n, r) => `${window.I18N_EN.exact[n] || n} (${r})`], [/^(.+) ×(\d+)$/, (m, n, q) => `${window.I18N_EN.exact[n] || n} ×${q}`],
     [
       /^Warna (\w+) Series$/,
       (m, c) =>
@@ -401,6 +401,6 @@ window.I18N_EN = {
         `${n} regular charms + ${r.replace(/charm hanging/g, "hanging charms")}`,
     ],
     [/^\/ (\d+) · kosong \(pilih charm\)$/, "/ $1 · empty (pick a charm)"],
-    [/mata · ±(\d+) cm/, "links · ±$1 cm"],
+    [/mata · ±(\d+) cm/, "links · ±$1 cm"], [/^(\d+) outlet · (\d+) kota$/, (m, a, b) => `${a} outlet${a > 1 ? "s" : ""} · ${b} cit${b > 1 ? "ies" : "y"}`], [/charm reguler/g, "regular charm"],
   ],
 };
