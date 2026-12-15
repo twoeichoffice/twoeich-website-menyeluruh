@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15: katalog & channel WhatsApp
+- Kartu "Katalog WhatsApp" (wa.me/c/6285110528145, harga beda dari booth) dan "WhatsApp Channel Twoeich" (info & promo) di section Outlet + footer.
+
 ## 2026-12-15: kartu brand Casecust
 - Hiasan kanan atas kartu Casecust diganti ilustrasi 3 mini case (foto case asli), bukan charm.
 
