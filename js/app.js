@@ -1250,38 +1250,53 @@
   }
 })();
 
-// Pilihan bahasa ID / EN (teks utama)
+// Pilihan bahasa ID / EN: semua teks diterjemahkan dari js/i18n-en.js
 (function () {
-  const EN = {
-    "Desain":"Design","Inspirasi":"Ideas","Koleksi":"Collection","Paket":"Bundles","Katalog":"Catalog","Pembeli":"Customers","Tentang":"About","Cara Pesan":"How to Order",
-    "Rangkai gelangmu di sini":"Build your bracelet here","Pilih charm":"Pick your charms","Butuh ide? Mulai dari sini":"Need ideas? Start here","Foto asli Twoeicharm":"Real Twoeicharm photos",
-    "Lebih hemat pakai paket":"Save more with bundles","Pricelist Casecust":"Casecust pricelist","Koleksi desain Casecust":"Casecust design collection","Katalog WhatsApp Twoeicharm":"Twoeicharm WhatsApp catalog",
-    "Dipakai ribuan pembeli di 50+ kota":"Loved by thousands in 50+ cities","Lihat keseruannya di TikTok":"See the fun on TikTok","Tiga langkah, gelang sampai":"Three steps to your bracelet",
-    "Kirim":"Send","Pakai":"Wear","Yang sering ditanya":"FAQ","Pilih ukuran gelang":"Choose bracelet size","Tanya harga via WA":"Ask price on WhatsApp","Pesan via WA":"Order on WhatsApp","Geser untuk lihat contoh":"Swipe for examples"
-  };
-  const nodes = [];
-  const sel = "nav a, h1, h2, h3, .kat-body a, .kat-body span:not(.kat-price), .btn";
-  function collect() {
-    document.querySelectorAll(sel).forEach((el) => {
-      if (el.dataset.id) return;
-      const k = el.textContent.trim();
-      if (EN[k]) { el.dataset.id = el.innerHTML; el.dataset.en = EN[k]; nodes.push(el); }
+  const D = window.I18N_EN;
+  if (!D) return;
+  const orig = new WeakMap();
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  function tr(s) {
+    const k = norm(s);
+    if (!k) return null;
+    if (D.exact[k]) return D.exact[k];
+    for (const [p, v] of D.prefix) if (k.startsWith(p)) return v;
+    for (const [re, v] of D.rules) if (re.test(k)) return k.replace(re, v);
+    return null;
+  }
+  let lang = "id", busy = false;
+  function walk(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.parentElement && n.parentElement.closest("script,style")) continue;
+      if (lang === "en") {
+        if (orig.has(n) && n.nodeValue === orig.get(n).en) continue;
+        const t = tr(n.nodeValue);
+        if (t) { const lead = n.nodeValue.match(/^\s*/)[0], tail = n.nodeValue.match(/\s*$/)[0]; orig.set(n, { id: n.nodeValue, en: lead + t + tail }); n.nodeValue = lead + t + tail; }
+      } else if (orig.has(n)) { n.nodeValue = orig.get(n).id; orig.delete(n); }
+    }
+    root.querySelectorAll && root.querySelectorAll("[placeholder]").forEach((el) => {
+      if (lang === "en") { const t = tr(el.placeholder); if (t) { el.dataset.phId = el.dataset.phId || el.placeholder; el.placeholder = t; } }
+      else if (el.dataset.phId) el.placeholder = el.dataset.phId;
     });
   }
-  const h1 = document.querySelector("h1");
-  if (h1) h1.dataset.en1 = "Your bracelet,<br /><em>your story.</em>";
-  function apply(lang) {
-    if (!nodes.length) collect();
-    nodes.forEach((el) => (el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.id));
-    if (h1) { if (!h1.dataset.id1) h1.dataset.id1 = h1.innerHTML; h1.innerHTML = lang === "en" ? h1.dataset.en1 : h1.dataset.id1; }
-    document.documentElement.lang = lang;
-    btn.textContent = lang === "en" ? "ID" : "EN";
-    localStorage.setItem("lang", lang);
+  function apply(l) {
+    lang = l; busy = true; walk(document.body); busy = false;
+    document.documentElement.lang = l;
+    btn.textContent = l === "en" ? "ID" : "EN";
+    localStorage.setItem("lang", l);
   }
+  new MutationObserver((ms) => {
+    if (busy || lang !== "en") return;
+    busy = true;
+    ms.forEach((m) => m.addedNodes.forEach((x) => { if (x.nodeType === 1) walk(x); else if (x.nodeType === 3 && x.parentElement) walk(x.parentElement); }));
+    ms.forEach((m) => { if (m.type === "characterData" && m.target.parentElement) walk(m.target.parentElement); });
+    busy = false;
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
   const btn = document.createElement("button");
-  btn.className = "lang-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Ganti bahasa / Change language");
+  btn.className = "lang-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Ganti bahasa / Change language"); btn.textContent = "EN";
   (document.querySelector(".nav-links") || document.body).after(btn);
-  btn.onclick = () => apply(document.documentElement.lang === "en" ? "id" : "en");
-  btn.textContent = "EN";
+  btn.onclick = () => apply(lang === "en" ? "id" : "en");
   if (localStorage.getItem("lang") === "en") setTimeout(() => apply("en"), 300);
 })();
