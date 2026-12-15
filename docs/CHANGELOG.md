@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15: foto & pricelist Casecust
+- 8 foto model + 16 foto desain case asli (Drive sesi foto Casecust) di img/casecust.
+- Pricelist Casecust: 4 paket (Single 50k, Couple Sweet 120k, Bestie 135k, Fav Premium 170k) + tabel harga satuan stiker, keychain, charm. Promo gratis glitter min. 80k.
+
 ## 2026-12-08: foto pembeli + TikTok
 - Section "Pembeli" (#pembeli): 12 foto asli pembeli dari Drive testimoni (img/pembeli, WebP), strip geser.
 - Embed profil TikTok @charmbytwoeich (video terbaru tampil otomatis).

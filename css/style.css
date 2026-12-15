@@ -1415,3 +1415,20 @@ input:focus {
 .buyer-strip img{width:220px;height:290px;object-fit:cover;border-radius:18px;scroll-snap-align:start;box-shadow:var(--shadow)}
 .tt-wrap{margin-top:28px;text-align:center}.tt-title{font-family:var(--font-serif);margin-bottom:12px}
 @media (max-width:560px){.buyer-strip{grid-auto-columns:160px}.buyer-strip img{width:160px;height:215px}}
+
+/* CASECUST FOTO + PRICELIST */
+.cc-from{margin-top:8px;font-size:.9rem}.cc-from b{color:#ff0a6c}
+.cc-models-strip{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 8px;padding-bottom:10px}
+.cc-models-strip img{width:200px;height:260px;object-fit:cover;border-radius:18px;scroll-snap-align:start}
+.cc-price{margin-top:24px;background:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.cc-price h3,.cc-gal-title{font-family:var(--font-serif);margin:0 0 6px}
+.cc-pks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.cc-pk{border:1.5px solid #ffd0e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cc-pk p{margin:0;font-size:.82rem;color:var(--ink-2);flex:1}.cc-pk span{font-weight:800;color:#ff0a6c;font-size:1.15rem}
+.cc-table summary{cursor:pointer;font-weight:700;color:#ff0a6c;font-size:.9rem}
+.cc-table table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem}
+.cc-table td{padding:8px 4px;border-top:1px dashed #ffd0e2;vertical-align:top}.cc-table td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.cc-table small{display:block;color:var(--ink-2);font-size:.76rem}
+.cc-gal-title{margin-top:28px}
+.cc-gallery{columns:4 180px;column-gap:12px;margin-top:12px}.cc-gallery img{width:100%;border-radius:16px;margin-bottom:12px;display:block;break-inside:avoid}
+@media (max-width:760px){.cc-pks{grid-template-columns:repeat(2,1fr)}.cc-gallery{columns:2}.cc-models-strip{grid-auto-columns:150px}.cc-models-strip img{width:150px;height:200px}}
