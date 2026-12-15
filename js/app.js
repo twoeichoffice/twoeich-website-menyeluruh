@@ -151,6 +151,7 @@
       s.appendChild(l);
       const b = document.createElement("div");
       b.className = "back";
+      b.innerHTML = "<span>STAINLESS<br>STEEL</span>";
       s.appendChild(b);
       ringEl.appendChild(s);
     });
@@ -1247,4 +1248,40 @@
     b.onclick = () => { g.classList.add("open"); b.remove(); };
     g.after(b);
   }
+})();
+
+// Pilihan bahasa ID / EN (teks utama)
+(function () {
+  const EN = {
+    "Desain":"Design","Inspirasi":"Ideas","Koleksi":"Collection","Paket":"Bundles","Katalog":"Catalog","Pembeli":"Customers","Tentang":"About","Cara Pesan":"How to Order",
+    "Rangkai gelangmu di sini":"Build your bracelet here","Pilih charm":"Pick your charms","Butuh ide? Mulai dari sini":"Need ideas? Start here","Foto asli Twoeicharm":"Real Twoeicharm photos",
+    "Lebih hemat pakai paket":"Save more with bundles","Pricelist Casecust":"Casecust pricelist","Koleksi desain Casecust":"Casecust design collection","Katalog WhatsApp Twoeicharm":"Twoeicharm WhatsApp catalog",
+    "Dipakai ribuan pembeli di 50+ kota":"Loved by thousands in 50+ cities","Lihat keseruannya di TikTok":"See the fun on TikTok","Tiga langkah, gelang sampai":"Three steps to your bracelet",
+    "Kirim":"Send","Pakai":"Wear","Yang sering ditanya":"FAQ","Pilih ukuran gelang":"Choose bracelet size","Tanya harga via WA":"Ask price on WhatsApp","Pesan via WA":"Order on WhatsApp","Geser untuk lihat contoh":"Swipe for examples"
+  };
+  const nodes = [];
+  const sel = "nav a, h1, h2, h3, .kat-body a, .kat-body span:not(.kat-price), .btn";
+  function collect() {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.dataset.id) return;
+      const k = el.textContent.trim();
+      if (EN[k]) { el.dataset.id = el.innerHTML; el.dataset.en = EN[k]; nodes.push(el); }
+    });
+  }
+  const h1 = document.querySelector("h1");
+  if (h1) h1.dataset.en1 = "Your bracelet,<br /><em>your story.</em>";
+  function apply(lang) {
+    if (!nodes.length) collect();
+    nodes.forEach((el) => (el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.id));
+    if (h1) { if (!h1.dataset.id1) h1.dataset.id1 = h1.innerHTML; h1.innerHTML = lang === "en" ? h1.dataset.en1 : h1.dataset.id1; }
+    document.documentElement.lang = lang;
+    btn.textContent = lang === "en" ? "ID" : "EN";
+    localStorage.setItem("lang", lang);
+  }
+  const btn = document.createElement("button");
+  btn.className = "lang-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Ganti bahasa / Change language");
+  (document.querySelector(".nav-links") || document.body).after(btn);
+  btn.onclick = () => apply(document.documentElement.lang === "en" ? "id" : "en");
+  btn.textContent = "EN";
+  if (localStorage.getItem("lang") === "en") setTimeout(() => apply("en"), 300);
 })();
