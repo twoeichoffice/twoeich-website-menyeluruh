@@ -1,6 +1,9 @@
 /* Terjemahan bahasa Inggris. Kunci = teks Indonesia persis (dirapikan spasinya). */
 window.I18N_EN = {
   exact: {
+    "Tanpa biaya kirim": "No delivery fee",
+    "Ongkir ditanggung pembeli (tidak ada gratis ongkir) · tidak melayani COD · pesanan diproses setelah pembayaran dikonfirmasi admin.": "Shipping is paid by the buyer (no free shipping) · no cash on delivery · orders are processed once admin confirms payment.",
+    "Dikirim dari outlet Twoeich terdekat · sampai di hari yang sama · ongkir sesuai jarak": "Sent from the nearest Twoeich outlet · same-day delivery · fee based on distance",
     Desain: "Design",
     Inspirasi: "Ideas",
     Koleksi: "Collection",
