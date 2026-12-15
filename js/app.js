@@ -919,6 +919,17 @@
     });
   }
 
+
+  function renderCatalog() {
+    const g = $("#katGrid");
+    if (!g || !CFG.catalog) return;
+    $("#katAll").href = CFG.catalogUrl;
+    CFG.catalog.forEach((c) => {
+      const msg = `Halo admin Twoeich! Saya mau lihat/beli dari katalog WA: ${c.name}. Boleh info harga & stoknya?`;
+      g.insertAdjacentHTML("beforeend", `<article class="kat-card"><div class="kat-imgs">${c.imgs.map((src) => `<img src="${src}" alt="${c.name}" loading="lazy" />`).join("")}</div><div class="kat-body"><b>${c.name}</b><span>${c.imgs.length > 1 ? "Geser untuk lihat contoh" : ""}</span><a href="${waUrl(msg)}" target="_blank" rel="noopener">Tanya harga via WA</a></div></article>`);
+    });
+  }
+
   function renderBrands() {
     const decoIds = [
       ["love-red", "abc-T", "love-pink"],
@@ -937,6 +948,7 @@
     // outlet: ringkasan + kartu per wilayah + pencarian kota
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     renderOutlets(esc);
+    renderCatalog();
     // galeri foto produk asli
     (CFG.gallery || []).forEach((g) => $("#gallery").insertAdjacentHTML("beforeend", `<figure><img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy" /><figcaption>${esc(g.name)}</figcaption></figure>`));
   }

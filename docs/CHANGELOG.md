@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15: Katalog WhatsApp
+- Seksi baru #katalog: 32 seri produk dari katalog WA admin (127 foto, bisa digeser), tombol "Tanya harga via WA" per seri, catatan bahwa harga katalog WA beda dengan harga booth.
+- Menu navigasi "Katalog".
+
 ## 2026-12-15: katalog & channel WhatsApp
 - Kartu "Katalog WhatsApp" (wa.me/c/6285110528145, harga beda dari booth) dan "WhatsApp Channel Twoeich" (info & promo) di section Outlet + footer.
 
