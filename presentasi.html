@@ -23,4 +23,21 @@ header{text-align:center;padding:28px 16px 8px}h1{margin:0 0 6px;font-size:1.7re
 <div class="phones">
 <div class="ph"><h2>Versi Lengkap</h2><small>Semua konten tampil</small><div class="frame"><div class="bar"><b>twoeich.id</b></div><iframe src="index.html" title="Versi lengkap"></iframe></div></div>
 <div class="ph"><h2>Versi Ringkas</h2><small>Lebih cepat di-scroll</small><div class="frame"><div class="bar"><b>twoeich.id</b></div><iframe src="ringkas.html" title="Versi ringkas"></iframe></div></div>
-</div></body></html>
+</div><button id="lb" style="position:fixed;top:14px;right:14px;border:1px solid #2b2420;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;z-index:9">EN</button>
+<script>
+(function(){
+const EN={"Perbandingan Versi Website Twoeich":"Twoeich Website Version Comparison","Kiri: versi lengkap · Kanan: versi ringkas — keduanya bisa di-scroll seperti di HP":"Left: full version · Right: compact version — both scroll like on a phone",
+"Versi Lengkap":"Full Version","Versi Ringkas":"Compact Version","Katalog WA":"WhatsApp Catalog","32 seri langsung tampil":"All 32 series shown","8 seri + tombol \"Lihat semua 32 seri\"":"8 series + \"See all 32 series\" button",
+"Foto Casecust":"Casecust photos","Grid penuh":"Full grid","Strip bisa digeser":"Swipeable strip","Menu":"Menu","12 item":"12 items","7 item":"7 items","Panjang di HP":"Length on phone",
+"Semua konten tampil":"All content shown","Lebih cepat di-scroll":"Faster to scroll","Contoh dengan domain sendiri":"Example with our own domain","Identitas brand Indonesia, mudah diingat pelanggan":"Indonesian brand identity, easy for customers to remember",
+"Domain global, cocok untuk ekspansi":"Global domain, ready for expansion","Khusus brand Twoeicharm":"Dedicated Twoeicharm domain",
+"Dengan domain sendiri: lebih profesional di bio IG/TikTok, materi promosi, dan proposal ke pengelola mall. Perkiraan biaya ±Rp150–300 ribu/tahun.":"With our own domain: more professional in IG/TikTok bios, promo materials and mall proposals. Estimated cost ±Rp150–300k/year."};
+const els=[...document.querySelectorAll("h1,h2,p,small,th,td,b")].filter(e=>e.children.length===0&&EN[e.textContent.trim()]);
+els.forEach(e=>e.dataset.id=e.textContent.trim());
+const b=document.getElementById("lb");
+function apply(l){els.forEach(e=>e.textContent=l==="en"?EN[e.dataset.id]:e.dataset.id);document.documentElement.lang=l;b.textContent=l==="en"?"ID":"EN";localStorage.setItem("lang",l);}
+b.onclick=()=>{apply(document.documentElement.lang==="en"?"id":"en");document.querySelectorAll("iframe").forEach(f=>f.contentWindow.location.reload());};
+apply(localStorage.getItem("lang")==="en"?"en":"id");
+})();
+</script>
+</body></html>
