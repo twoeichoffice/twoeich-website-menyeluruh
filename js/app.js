@@ -1236,7 +1236,7 @@
 
 // Versi ringkas untuk perbandingan: buka index.html?ringkas
 (function () {
-  if (!/[?&]ringkas/.test(location.search)) return;
+  if (!window.RINGKAS && !/[?&]ringkas/.test(location.search)) return;
   document.body.classList.add("ringkas");
   const keep = ["#desain", "#koleksi", "#casecust", "#katalog", "#outlet", "#pembeli", "#faq"];
   document.querySelectorAll("nav a[href^='#']").forEach((a) => { if (!keep.includes(a.getAttribute("href"))) a.style.display = "none"; });
