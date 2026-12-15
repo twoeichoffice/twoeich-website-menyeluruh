@@ -1464,8 +1464,8 @@ input:focus {
 /* versi ringkas (?ringkas) */
 .ringkas #katGrid:not(.open) .kat-card:nth-child(n+9){display:none}
 .ringkas .kat-more-btn{display:block;margin:16px auto;padding:12px 22px;border-radius:999px;border:0;background:#c2185b;color:#fff;font-weight:700}
-.ringkas .cc-gallery,.ringkas .cc-models-strip{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-columns:none}
-.ringkas .cc-gallery>*,.ringkas .cc-models-strip>*{flex:0 0 42%;scroll-snap-align:start}
+.ringkas .cc-gallery{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-columns:none}
+.ringkas .cc-gallery>*{flex:0 0 42%;scroll-snap-align:start}.ringkas .cc-gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .ring .slot .back{display:flex;align-items:center;justify-content:center}
 .ring .slot .back span{font:700 5.5px/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-align:center;color:rgba(40,35,30,.55);text-shadow:0 .5px 0 rgba(255,255,255,.6)}
 .lang-btn{border:1px solid #2b2420;background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;cursor:pointer;margin-left:8px}
