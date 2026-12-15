@@ -1460,3 +1460,4 @@ input:focus {
 .kat-body a{margin-top:6px;text-align:center;background:#25d366;color:#fff;font-weight:700;font-size:.85rem;padding:9px;border-radius:999px;text-decoration:none}
 .kat-more{text-align:center;margin-top:22px}
 @media (max-width:560px){.kat-grid{grid-template-columns:repeat(2,1fr);gap:10px}.kat-body{padding:10px}.kat-body b{font-size:.85rem}.kat-body a{font-size:.75rem;padding:8px 6px}}
+.kat-price{font-weight:800;color:#c2185b;font-size:1rem}.kat-price s{color:#999;font-weight:400;font-size:.8rem;margin-left:4px}

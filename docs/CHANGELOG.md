@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15: Harga katalog WA
+- 15 seri katalog kini menampilkan harga katalog WA (harga coret), tombol jadi "Pesan via WA"; seri lain tetap "Tanya harga".
+
 ## 2026-12-15: Katalog WhatsApp
 - Seksi baru #katalog: 32 seri produk dari katalog WA admin (127 foto, bisa digeser), tombol "Tanya harga via WA" per seri, catatan bahwa harga katalog WA beda dengan harga booth.
 - Menu navigasi "Katalog".

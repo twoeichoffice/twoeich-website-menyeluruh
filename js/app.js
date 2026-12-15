@@ -925,8 +925,8 @@
     if (!g || !CFG.catalog) return;
     $("#katAll").href = CFG.catalogUrl;
     CFG.catalog.forEach((c) => {
-      const msg = `Halo admin Twoeich! Saya mau lihat/beli dari katalog WA: ${c.name}. Boleh info harga & stoknya?`;
-      g.insertAdjacentHTML("beforeend", `<article class="kat-card"><div class="kat-imgs">${c.imgs.map((src) => `<img src="${src}" alt="${c.name}" loading="lazy" />`).join("")}</div><div class="kat-body"><b>${c.name}</b><span>${c.imgs.length > 1 ? "Geser untuk lihat contoh" : ""}</span><a href="${waUrl(msg)}" target="_blank" rel="noopener">Tanya harga via WA</a></div></article>`);
+      const msg = `Halo admin Twoeich! Saya mau lihat/beli dari katalog WA: ${c.name}. ${c.price ? `Harga katalog Rp${c.price.toLocaleString("id-ID")}, ` : ""}boleh info ${c.price ? "" : "harga & "}stoknya?`;
+      g.insertAdjacentHTML("beforeend", `<article class="kat-card"><div class="kat-imgs">${c.imgs.map((src) => `<img src="${src}" alt="${c.name}" loading="lazy" />`).join("")}</div><div class="kat-body"><b>${c.name}</b>${c.price ? `<span class="kat-price">Rp${c.price.toLocaleString("id-ID")} <s>Rp${c.was.toLocaleString("id-ID")}</s></span>` : ""}<span>${c.imgs.length > 1 ? "Geser untuk lihat contoh" : ""}</span><a href="${waUrl(msg)}" target="_blank" rel="noopener">${c.price ? "Pesan via WA" : "Tanya harga via WA"}</a></div></article>`);
     });
   }
 
