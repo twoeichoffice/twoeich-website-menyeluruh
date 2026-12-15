@@ -928,7 +928,10 @@
       const d = document.createElement("article");
       d.className = "brand";
       d.innerHTML = `<span class="tag">${B.tag}</span><div class="deco"></div>${B.logo ? `<img class="brand-logo" src="${B.logo}" alt="${B.name}" />` : ""}<h3>${B.name}</h3><p>${B.desc}</p>`;
-      (decoIds[i] || []).forEach((id) => $(".deco", d).appendChild(linkEl(id)));
+      if (B.name.toLowerCase().includes("casecust")) {
+        $(".deco", d).classList.add("deco-case");
+        $(".deco", d).innerHTML = ["01", "05", "10"].map((n) => `<span class="mini-case"><img src="img/casecust/case-${n}.webp" alt="" loading="lazy" /><i></i></span>`).join("");
+      } else (decoIds[i] || []).forEach((id) => $(".deco", d).appendChild(linkEl(id)));
       $("#brands").appendChild(d);
     });
     // outlet: ringkasan + kartu per wilayah + pencarian kota

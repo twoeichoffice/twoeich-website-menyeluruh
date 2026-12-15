@@ -1432,3 +1432,11 @@ input:focus {
 .cc-gal-title{margin-top:28px}
 .cc-gallery{columns:4 180px;column-gap:12px;margin-top:12px}.cc-gallery img{width:100%;border-radius:16px;margin-bottom:12px;display:block;break-inside:avoid}
 @media (max-width:760px){.cc-pks{grid-template-columns:repeat(2,1fr)}.cc-gallery{columns:2}.cc-models-strip{grid-auto-columns:150px}.cc-models-strip img{width:150px;height:200px}}
+
+/* ilustrasi case di kartu brand Casecust */
+.brand .deco-case{gap:8px;top:14px;right:10px;transform:rotate(-8deg)}
+.mini-case{position:relative;width:38px;height:68px;border-radius:9px;border:2px solid #ffd0e2;background:#fff;overflow:hidden;box-shadow:0 6px 14px -6px rgba(255,10,108,.45)}
+.mini-case:nth-child(2){transform:translateY(8px) rotate(6deg)}
+.mini-case img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.mini-case i{position:absolute;top:4px;left:4px;width:13px;height:15px;border-radius:4px;background:rgba(43,36,32,.85)}
+.mini-case img{transform:scale(2.3);transform-origin:center 48%}

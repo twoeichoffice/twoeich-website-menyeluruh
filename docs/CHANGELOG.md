@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15: kartu brand Casecust
+- Hiasan kanan atas kartu Casecust diganti ilustrasi 3 mini case (foto case asli), bukan charm.
+
 ## 2026-12-15: model Casecust lebih variatif
 - Strip model Casecust jadi 22 foto: 3 model (2 cewek, 1 cowok) + foto couple, dipilih dari 115 foto sesi Casecust.
 
