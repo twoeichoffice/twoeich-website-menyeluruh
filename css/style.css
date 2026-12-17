@@ -1475,3 +1475,25 @@ input:focus {
 .ship-card span{font-weight:700;color:#b4233b;font-size:.9rem}.ship-card small{color:#7a5566}
 .pay-title{margin:26px 0 0;font-family:var(--font-serif)}.ship-note{margin-top:14px;color:#7a5566;font-size:.9rem}
 @media(max-width:700px){.ship-grid{grid-template-columns:1fr}}
+
+/* ---------- Checkout form ---------- */
+.checkout{margin-top:28px}
+.co-intro{margin:-4px 0 14px}
+.co-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.co-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border:1px solid rgba(43,36,32,.12);border-radius:18px;padding:18px}
+.co-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#2b2420}
+.co-form label[hidden]{display:none}
+.co-form .co-ship,.co-form label:last-child{grid-column:1/-1}
+.co-form input,.co-form select,.co-form textarea{font:inherit;font-weight:400;font-size:15px;padding:11px 12px;border:1px solid rgba(43,36,32,.2);border-radius:12px;background:#fffafb;color:#2b2420;width:100%;box-sizing:border-box}
+.co-form input:focus,.co-form select:focus,.co-form textarea:focus{outline:2px solid #b4233b;outline-offset:1px;border-color:#b4233b}
+.co-sum{background:#2b2420;color:#fde8ee;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;position:sticky;top:90px}
+.co-row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.co-row em{font-style:normal;opacity:.7;font-size:12px}
+.co-total{border-top:1px dashed rgba(253,232,238,.35);padding-top:12px;margin-top:2px;font-size:16px}
+.co-total b{font-family:Fraunces,serif;font-size:26px;color:#c9a35b}
+.co-sum .muted{color:rgba(253,232,238,.7)}
+.co-sum .btn{width:100%;justify-content:center;text-align:center}
+.co-sum .btn-ghost{background:transparent;color:#fde8ee;border:1.5px solid rgba(253,232,238,.55)}
+.co-sum .btn-ghost:hover{background:rgba(253,232,238,.1)}
+.co-fine{opacity:.7;font-size:11.5px;line-height:1.4}
+@media (max-width:700px){.co-grid{grid-template-columns:1fr}.co-form{grid-template-columns:1fr;padding:14px}.co-sum{position:static}}

@@ -468,6 +468,31 @@
             <label class="ship-card"><input type="radio" name="pay" value="QRIS" /><b>📱 QRIS</b><small>Scan dari aplikasi bank atau e-wallet apa saja</small></label>
             <label class="ship-card"><input type="radio" name="pay" value="E-wallet (GoPay / OVO / DANA / ShopeePay)" /><b>💳 E-wallet</b><small>GoPay · OVO · DANA · ShopeePay</small></label>
           </div>
+          <div class="checkout" id="checkout">
+            <h3 class="pay-title">Form pemesanan</h3>
+            <p class="muted small co-intro">Isi data penerima, total bayar langsung kelihatan. Klik pesan, semua data otomatis terkirim ke admin di WhatsApp.</p>
+            <div class="co-grid">
+              <div class="co-form">
+                <label>Nama penerima<input id="coName" autocomplete="name" placeholder="Nama lengkap" /></label>
+                <label>No. WhatsApp<input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" /></label>
+                <label class="co-ship">Alamat lengkap<textarea id="coAddr" rows="2" autocomplete="street-address" placeholder="Jalan, no. rumah, RT/RW, kelurahan"></textarea></label>
+                <label class="co-ship">Kecamatan &amp; kota<input id="coCity" placeholder="cth. Bekasi Barat, Kota Bekasi" /></label>
+                <label class="co-zone">Wilayah tujuan<select id="coZone"></select></label>
+                <label class="co-dist" hidden>Jarak dari outlet terdekat<select id="coDist"></select></label>
+                <label class="co-pick" hidden>Outlet tempat ambil<input id="coOutlet" placeholder="cth. Twoeicharm Summarecon Mall Bekasi" /></label>
+                <label>Catatan (opsional)<input id="coNote" placeholder="cth. buat kado, tambah item dari katalog" /></label>
+              </div>
+              <aside class="co-sum">
+                <div class="co-row"><span>Subtotal gelang</span><b id="coSub">Rp0</b></div>
+                <div class="co-row"><span>Ongkir <em id="coShipLbl">(estimasi)</em></span><b id="coShip">Rp0</b></div>
+                <div class="co-row co-total"><span>Total bayar</span><b id="coTotal">Rp0</b></div>
+                <p class="muted small" id="coSubNote">Subtotal dari desain di Studio Rangkai. Ubah desainmu di atas, total ikut berubah.</p>
+                <button class="btn btn-primary" id="coOrder" type="button">Pesan &amp; Bayar via WhatsApp</button>
+                <a class="btn btn-ghost" id="coHelp" target="_blank" rel="noopener">Bingung? Tanya admin dulu</a>
+                <small class="co-fine">Ongkir di sini estimasi. Admin konfirmasi ongkir pasti sebelum kamu bayar.</small>
+              </aside>
+            </div>
+          </div>
           <p class="ship-note">Ongkir ditanggung pembeli (tidak ada gratis ongkir) · tidak melayani COD · pesanan diproses setelah pembayaran dikonfirmasi admin.</p>
         </div>
       </section>

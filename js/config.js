@@ -26,6 +26,22 @@ window.TWOEICH_CONFIG = {
   },
   // Paket bundling pricelist A (Twoeich OS). g = gelang polos, r = charm reguler, h = charm hanging Rp35.000.
   // auto: true = dipakai otomatis di estimasi studio (gelang tunggal). Couple & promo hanya ditampilkan.
+  "shipping": {
+    "note": "Estimasi ongkir, admin konfirmasi ongkir pasti sesuai alamat.",
+    "reguler": [
+      { "label": "Jabodetabek", "cost": 10000 },
+      { "label": "Jawa (luar Jabodetabek)", "cost": 15000 },
+      { "label": "Bali & Sumatera", "cost": 25000 },
+      { "label": "Kalimantan & Sulawesi", "cost": 35000 },
+      { "label": "NTB, NTT, Maluku & Papua", "cost": 50000 }
+    ],
+    "instan": [
+      { "label": "Di bawah 5 km", "cost": 15000 },
+      { "label": "5 – 10 km", "cost": 25000 },
+      { "label": "10 – 20 km", "cost": 40000 },
+      { "label": "Di atas 20 km", "cost": 60000 }
+    ]
+  },
   "bundles": [
     { "code": "PCRS001", "name": "Paket Charm Reguler Satuan", "g": 0, "r": 2, "h": 0, "price": 25000, "auto": true },
     { "code": "PCRS002", "name": "Paket 4 Charm Reguler", "g": 0, "r": 4, "h": 0, "price": 50000, "auto": true },

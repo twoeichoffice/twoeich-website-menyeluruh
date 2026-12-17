@@ -307,7 +307,7 @@
     const used = state.slots.filter(Boolean);
     const P = pricing();
     const total = P.total;
-    $("#total").textContent = rp(total); $("#mbTotal").textContent = rp(total);
+    $("#total").textContent = rp(total); $("#mbTotal").textContent = rp(total); state.subtotal = total; if (window.__coUpdate) window.__coUpdate();
     const sn = $("#saveNote");
     if (sn) {
       if (P.normal > P.total) {
@@ -486,6 +486,82 @@
     if (sh) lines.push("", `Pengiriman: ${sh.value}`);
     if (py) lines.push(`Pembayaran: ${py.value}`);
     return lines.join("\n");
+  }
+
+  /* ---------------- CHECKOUT FORM ---------------- */
+  function initCheckout() {
+    const box = $("#checkout");
+    if (!box || !CFG.shipping) return;
+    const S = CFG.shipping;
+    const fill = (sel, list) => {
+      sel.innerHTML = list.map((o, i) => `<option value="${i}">${o.label} · ${rp(o.cost)}</option>`).join("");
+    };
+    fill($("#coZone"), S.reguler);
+    fill($("#coDist"), S.instan);
+    const mode = () => {
+      const v = (document.querySelector("input[name=ship]:checked") || {}).value || "";
+      return v.startsWith("Ambil") ? "pickup" : v.startsWith("Instan") ? "instan" : "reguler";
+    };
+    const ongkir = () => {
+      const m = mode();
+      if (m === "pickup") return 0;
+      if (m === "instan") return S.instan[+$("#coDist").value].cost;
+      return S.reguler[+$("#coZone").value].cost;
+    };
+    const calc = () => {
+      const m = mode();
+      box.querySelectorAll(".co-ship").forEach((el) => (el.hidden = m === "pickup"));
+      $(".co-zone").hidden = m !== "reguler";
+      $(".co-dist").hidden = m !== "instan";
+      $(".co-pick").hidden = m !== "pickup";
+      const sub = state.subtotal || 0, sh = ongkir();
+      $("#coSub").textContent = rp(sub);
+      $("#coShip").textContent = m === "pickup" ? "Gratis" : rp(sh);
+      $("#coShipLbl").textContent = m === "pickup" ? "(ambil di outlet)" : m === "instan" ? "(estimasi GoSend/Grab)" : "(estimasi reguler)";
+      $("#coTotal").textContent = rp(sub + sh);
+      return { m, sub, sh };
+    };
+    window.__coUpdate = calc;
+    box.addEventListener("input", calc);
+    box.addEventListener("change", calc);
+    $$("input[name=ship]").forEach((r) => r.addEventListener("change", calc));
+    $("#coHelp").href = waUrl(`Halo ${CFG.brand}! Saya mau tanya soal pesanan, ongkir & cara bayarnya ya 😊`);
+    $("#coOrder").addEventListener("click", () => {
+      const { m, sub, sh } = calc();
+      const val = (id) => $(id).value.trim();
+      const need = [["#coName", "nama penerima"], ["#coPhone", "nomor WhatsApp"]];
+      if (m !== "pickup") need.push(["#coAddr", "alamat lengkap"], ["#coCity", "kecamatan & kota"]);
+      const miss = need.find(([id]) => !val(id));
+      if (miss) {
+        toast(`Isi ${miss[1]} dulu ya`);
+        $(miss[0]).focus();
+        return;
+      }
+      const L = [
+        orderMessage().replace("\n\nMohon info stok & ongkirnya ya, terima kasih!", ""),
+        "",
+        "— Data penerima —",
+        `Nama: ${val("#coName")}`,
+        `No. WA: ${val("#coPhone")}`,
+      ];
+      if (m === "pickup") L.push(`Ambil di outlet: ${val("#coOutlet") || "(mohon info outlet terdekat)"}`);
+      else {
+        L.push(`Alamat: ${val("#coAddr")}`, `Kecamatan/kota: ${val("#coCity")}`);
+        L.push(m === "instan" ? `Jarak: ${S.instan[+$("#coDist").value].label}` : `Wilayah: ${S.reguler[+$("#coZone").value].label}`);
+      }
+      if (val("#coNote")) L.push(`Catatan: ${val("#coNote")}`);
+      L.push(
+        "",
+        "— Rincian bayar (estimasi) —",
+        `Subtotal: ${rp(sub)}`,
+        `Ongkir: ${m === "pickup" ? "Rp0 (ambil di outlet)" : rp(sh) + " (estimasi)"}`,
+        `Total: ${rp(sub + sh)}`,
+        "",
+        "Mohon konfirmasi stok, ongkir pasti & info pembayarannya ya, terima kasih!",
+      );
+      window.open(waUrl(L.join("\n")), "_blank", "noopener");
+    });
+    calc();
   }
 
   /* ---------------- SAVE IMAGE ---------------- */
@@ -1138,6 +1214,7 @@
       }
     };
     $("#saveBtn").onclick = saveImage;
+    initCheckout();
     $("#mbOrder").onclick = () => $("#orderBtn").click();
     const mb = $("#mobilebar");
     new IntersectionObserver((e) => mb.classList.toggle("show", e[0].isIntersecting), { rootMargin: "0px 0px -30% 0px" }).observe(builderRoot);
